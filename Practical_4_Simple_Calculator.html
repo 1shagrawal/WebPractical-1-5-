@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple Calculator</title>
+</head>
+<body>
+<h1>Simple Calculator</h1>
+<label for="num1">First Number:</label>
+<input type="number" id="num1" step="any"><br><br>
+<label for="num2">Second Number:</label>
+<input type="number" id="num2" step="any"><br><br>
+<button id="add">Addition (+)</button>
+<button id="subtract">Subtraction (-)</button>
+<button id="multiply">Multiplication (×)</button>
+<button id="divide">Division (÷)</button>
+<h2 id="result">Result: —</h2>
+<script>
+function getNumbers() {
+    const first = document.getElementById("num1").value;
+    const second = document.getElementById("num2").value;
+    if (first === "" || second === "") {
+        document.getElementById("result").textContent = "Please enter both numbers.";
+        return null;
+    }
+    return [Number(first), Number(second)];
+}
+function showResult(value) {
+    document.getElementById("result").textContent = "Result: " + value;
+}
+function add() {
+    const n = getNumbers();
+    if (n) showResult(n[0] + n[1]);
+}
+function subtract() {
+    const n = getNumbers();
+    if (n) showResult(n[0] - n[1]);
+}
+function multiply() {
+    const n = getNumbers();
+    if (n) showResult(n[0] * n[1]);
+}
+function divide() {
+    const n = getNumbers();
+    if (!n) return;
+    if (n[1] === 0) {
+        document.getElementById("result").textContent = "Cannot divide by zero.";
+    } else {
+        showResult(n[0] / n[1]);
+    }
+}
+document.getElementById("add").addEventListener("click", add);
+document.getElementById("subtract").addEventListener("click", subtract);
+document.getElementById("multiply").addEventListener("click", multiply);
+document.getElementById("divide").addEventListener("click", divide);
+</script>
+</body>
+</html>
